@@ -1,0 +1,16 @@
+pkgname=mote-bash-config
+pkgver=0.1.0
+pkgrel=2
+pkgdesc="Mote Terminal optional Bash prompt configuration (opt-in, read-only)"
+arch=('any')
+url="https://github.com/MotelinuxOS/mote-packages"
+license=('MIT')
+depends=('mote-terminal' 'bash')
+source=()
+sha256sums=()
+
+package() {
+    install -d "$pkgdir/usr/share/mote/terminal/bash" "$pkgdir/usr/share/licenses/$pkgname"
+    install -m644 "$startdir/terminal/bash/mote-bash-prompt.bash"         "$pkgdir/usr/share/mote/terminal/bash/mote-bash-prompt.bash"
+    install -m644 "$startdir/MOTE-LICENSE.txt"         "$pkgdir/usr/share/licenses/$pkgname/MOTE-LICENSE.txt"
+}
